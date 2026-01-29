@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS hotels (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    address VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS rooms (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    hotel_id BIGINT NOT NULL,
+    number VARCHAR(50) NOT NULL,
+    available BOOLEAN NOT NULL DEFAULT TRUE,
+    times_booked INT NOT NULL DEFAULT 0,
+    locked_until DATE,
+    lock_request_id VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS room_bookings (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    room_id BIGINT NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    booking_id BIGINT NOT NULL UNIQUE
+);
